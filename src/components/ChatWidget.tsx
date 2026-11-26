@@ -25,11 +25,11 @@ const Bubble = styled.button<{ $isOpen: boolean }>`
   padding: ${(p) => (p.$isOpen ? '0' : '0 20px')};
   border-radius: 999px;
   border: none;
-  background: linear-gradient(135deg, #a78bfa, #60a5fa);
+  background: var(--home-chat, linear-gradient(135deg, #a78bfa, #60a5fa));
   color: #fff;
   font-family: inherit;
   cursor: pointer;
-  box-shadow: 0 4px 20px rgba(167, 139, 250, 0.4);
+  box-shadow: 0 4px 20px var(--home-chat-shadow, rgba(167, 139, 250, 0.4));
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   display: flex;
   align-items: center;
@@ -38,7 +38,7 @@ const Bubble = styled.button<{ $isOpen: boolean }>`
 
   &:hover {
     transform: scale(1.08);
-    box-shadow: 0 6px 28px rgba(167, 139, 250, 0.55);
+    box-shadow: 0 6px 28px var(--home-chat-shadow, rgba(167, 139, 250, 0.55));
   }
 `;
 

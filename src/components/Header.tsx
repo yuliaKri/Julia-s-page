@@ -13,8 +13,8 @@ const Nav = styled.header`
   justify-content: space-between;
   gap: 24px;
   padding: 22px clamp(20px, 4vw, 48px);
-  background: rgba(10, 10, 10, 0.82);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--home-nav, rgba(10, 10, 10, 0.82));
+  border-bottom: 1px solid var(--home-rule, rgba(255, 255, 255, 0.07));
   backdrop-filter: blur(12px);
 
   @media (max-width: 560px) {
@@ -25,7 +25,7 @@ const Nav = styled.header`
 
 const Logo = styled(Link)`
   flex: 0 0 auto;
-  color: #ffffff;
+  color: var(--home-ink, #ffffff);
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.5px;
@@ -50,13 +50,13 @@ const NavLinks = styled.nav`
 `;
 
 const NavLink = styled(Link)`
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--home-muted, rgba(255, 255, 255, 0.7));
   font-size: 15px;
   font-weight: 400;
   transition: color 0.2s ease;
 
   &:hover {
-    color: #ffffff;
+    color: var(--home-accent, #ffffff);
   }
 
   @media (max-width: 560px) {
@@ -65,13 +65,13 @@ const NavLink = styled(Link)`
 `;
 
 const ExternalNavLink = styled.a`
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--home-muted, rgba(255, 255, 255, 0.7));
   font-size: 15px;
   font-weight: 400;
   transition: color 0.2s ease;
 
   &:hover {
-    color: #ffffff;
+    color: var(--home-accent, #ffffff);
   }
 
   @media (max-width: 900px) {

@@ -7,9 +7,9 @@ const FooterShell = styled.footer`
   position: relative;
   z-index: 2;
   padding: 24px clamp(20px, 5vw, 72px) 14px;
-  background: #08080a;
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
-  color: #ffffff;
+  background: var(--home-footer, #08080a);
+  border-top: 1px solid var(--home-rule, rgba(255, 255, 255, 0.09));
+  color: var(--home-ink, #ffffff);
 `;
 
 const FooterInner = styled.div`
@@ -40,7 +40,7 @@ const ConnectLink = styled(Link)`
 
   strong {
     color: transparent;
-    background-image: linear-gradient(90deg, #e879a5 50%, #ffffff 50%);
+    background-image: linear-gradient(90deg, var(--home-accent, #e879a5) 50%, var(--home-ink, #ffffff) 50%);
     background-position: 100%;
     background-size: 200% 100%;
     background-clip: text;
@@ -56,7 +56,7 @@ const ConnectLink = styled(Link)`
     flex: 0 0 auto;
     width: 25px;
     height: 8px;
-    background-image: linear-gradient(90deg, #e879a5 50%, #ffffff 50%);
+    background-image: linear-gradient(90deg, var(--home-accent, #e879a5) 50%, var(--home-ink, #ffffff) 50%);
     background-position: 100%;
     background-size: 200% 100%;
     clip-path: polygon(
@@ -88,7 +88,7 @@ const FooterProfiles = styled.nav`
 `;
 
 const FooterProfileLink = styled.a`
-  color: rgba(255, 255, 255, 0.62);
+  color: var(--home-muted, rgba(255, 255, 255, 0.62));
   font-size: 12px;
   font-weight: 650;
   letter-spacing: 0.05em;
@@ -96,11 +96,11 @@ const FooterProfileLink = styled.a`
 
   &:hover,
   &:focus-visible {
-    color: #ffffff;
+    color: var(--home-accent, #ffffff);
   }
 
   &:focus-visible {
-    outline: 2px solid #a78bfa;
+    outline: 2px solid var(--home-focus, #a78bfa);
     outline-offset: 4px;
   }
 `;
@@ -111,7 +111,7 @@ const FooterDetails = styled.div`
   gap: 14px 36px;
   align-items: end;
   padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid var(--home-rule, rgba(255, 255, 255, 0.18));
 
   @media (max-width: 780px) {
     grid-template-columns: repeat(2, 1fr);
@@ -134,10 +134,10 @@ const Detail = styled.div`
   display: grid;
   gap: 4px;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--home-muted, rgba(255, 255, 255, 0.78));
 
   span {
-    color: rgba(255, 255, 255, 0.38);
+    color: var(--home-secondary, rgba(255, 255, 255, 0.38));
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.13em;
@@ -145,7 +145,7 @@ const Detail = styled.div`
   }
 
   a:hover {
-    color: #ffffff;
+    color: var(--home-accent, #ffffff);
   }
 
   a,
@@ -156,7 +156,7 @@ const Detail = styled.div`
 
 const Copyright = styled.p`
   margin-top: 12px;
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--home-secondary, rgba(255, 255, 255, 0.3));
   font-size: 11px;
 `;
 

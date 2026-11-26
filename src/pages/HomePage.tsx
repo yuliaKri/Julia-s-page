@@ -6,10 +6,9 @@ import lodgeLinkLogo from '../assets/logos/lodgelink.svg';
 import verbLogo from '../assets/logos/verb.svg';
 import { socialProfiles } from '../data/socialProfiles';
 
-const gradientShift = keyframes`
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+const circleDrift = keyframes`
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-12deg); }
+  50% { transform: translate3d(-24px, 18px, 0) rotate(6deg); }
 `;
 
 const PageWrapper = styled.main`
@@ -20,16 +19,39 @@ const PageWrapper = styled.main`
   justify-content: center;
   padding: 94px 48px 30px;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 20% 50%, rgba(72, 49, 157, 0.35) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 20%, rgba(29, 78, 137, 0.3) 0%, transparent 50%),
-    radial-gradient(ellipse at 60% 80%, rgba(123, 44, 191, 0.2) 0%, transparent 50%),
-    linear-gradient(180deg, #0a0a0a 0%, #111118 50%, #0a0a0a 100%);
-  background-size: 200% 200%;
-  animation: ${gradientShift} 15s ease infinite;
+  isolation: isolate;
+  color: #151519;
+  background: #ffffff;
 
   @media (max-width: 640px) {
     padding: 92px 20px 52px;
+  }
+`;
+
+// Decorative only: outside the document flow and always below interactive content.
+const AmbientCircle = styled.svg`
+  position: absolute;
+  z-index: 0;
+  top: 46px;
+  right: calc(50% - 760px);
+  width: 520px;
+  height: 520px;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.46;
+  transform: rotate(-12deg);
+  animation: ${circleDrift} 32s ease-in-out infinite;
+
+  @media (max-width: 640px) {
+    top: 78px;
+    right: -100px;
+    width: 260px;
+    height: 260px;
+    opacity: 0.48;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 `;
 
@@ -42,7 +64,7 @@ const Content = styled.div`
 
 const Kicker = styled.p`
   margin-bottom: 20px;
-  color: rgba(255, 255, 255, 0.48);
+  color: #62626b;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -51,24 +73,21 @@ const Kicker = styled.p`
 
 const Headline = styled.h1`
   margin-bottom: 24px;
-  color: #ffffff;
+  color: #151519;
   font-size: clamp(32px, 4.5vw, 56px);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -1.8px;
 
   span {
-    background: linear-gradient(135deg, #a78bfa 0%, #60a5fa 50%, #c084fc 100%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #35313e;
   }
 `;
 
 const Subtitle = styled.p`
   max-width: 620px;
   margin: 0 auto;
-  color: rgba(255, 255, 255, 0.64);
+  color: #595961;
   font-size: clamp(16px, 2vw, 20px);
   font-weight: 300;
   line-height: 1.65;
@@ -88,10 +107,10 @@ const ProfileLink = styled.a`
   gap: 9px;
   min-height: 42px;
   padding: 10px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid #d5d5dc;
   border-radius: 999px;
-  color: rgba(255, 255, 255, 0.82);
-  background: rgba(255, 255, 255, 0.045);
+  color: #202024;
+  background: #ffffff;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -103,14 +122,14 @@ const ProfileLink = styled.a`
 
   &:hover,
   &:focus-visible {
-    color: #ffffff;
-    border-color: rgba(167, 139, 250, 0.7);
-    background: rgba(167, 139, 250, 0.12);
+    color: #45358b;
+    border-color: #7965bc;
+    background: #f4f1fc;
     transform: translateY(-2px);
   }
 
   &:focus-visible {
-    outline: 2px solid #a78bfa;
+    outline: 2px solid #6850aa;
     outline-offset: 3px;
   }
 `;
@@ -122,7 +141,7 @@ const CompaniesSection = styled.section`
   max-width: 1080px;
   margin-top: 34px;
   padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #dedee3;
 `;
 
 const CompaniesHeader = styled.div`
@@ -141,14 +160,14 @@ const CompaniesHeader = styled.div`
 `;
 
 const CompaniesTitle = styled.h2`
-  color: #ffffff;
+  color: #151519;
   font-size: clamp(24px, 3vw, 38px);
   font-weight: 600;
   letter-spacing: -0.035em;
 `;
 
 const CompaniesHint = styled.p`
-  color: rgba(255, 255, 255, 0.42);
+  color: #62626b;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.13em;
@@ -158,7 +177,7 @@ const CompaniesHint = styled.p`
 const CompanyList = styled.div`
   display: flex;
   flex-direction: column;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid #dedee3;
 `;
 
 const CompanyLink = styled.a<{ $mobileOrder: number }>`
@@ -168,14 +187,15 @@ const CompanyLink = styled.a<{ $mobileOrder: number }>`
   align-items: center;
   gap: 22px;
   padding: 10px 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  border-bottom: 1px solid #dedee3;
+  color: #202024;
   transition: padding 0.25s ease, background 0.25s ease;
 
   &:hover {
     padding-right: 18px;
     padding-left: 18px;
-    background: rgba(255, 255, 255, 0.055);
+    color: #45358b;
+    background: #f7f5fc;
   }
 
   &:hover > span:last-child {
@@ -183,7 +203,7 @@ const CompanyLink = styled.a<{ $mobileOrder: number }>`
   }
 
   &:focus-visible {
-    outline: 2px solid #a78bfa;
+    outline: 2px solid #6850aa;
     outline-offset: -2px;
   }
 
@@ -197,7 +217,7 @@ const CompanyLink = styled.a<{ $mobileOrder: number }>`
 `;
 
 const CompanyNumber = styled.span`
-  color: rgba(255, 255, 255, 0.34);
+  color: #62626b;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -223,7 +243,7 @@ const LogoFrame = styled.span`
   justify-self: end;
   padding: 11px 18px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.94);
+  background: #f5f5f7;
 
   @media (max-width: 620px) {
     width: 112px;
@@ -246,7 +266,7 @@ const CompanyLogo = styled.img`
 
 const CompanyArrow = styled.span`
   justify-self: end;
-  color: rgba(255, 255, 255, 0.74);
+  color: #62626b;
   font-size: 20px;
   transition: transform 0.2s ease;
 
@@ -264,7 +284,31 @@ const companies = [
 
 export const HomePage: React.FC = () => {
   return (
-    <PageWrapper>
+    <PageWrapper data-homepage>
+      <AmbientCircle
+        data-home-orb
+        viewBox="0 0 520 520"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <linearGradient id="home-circle-colour" x1="70" y1="60" x2="440" y2="460" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#aa87e7" />
+            <stop offset="0.45" stopColor="#80c9d4" />
+            <stop offset="1" stopColor="#d3a0d6" />
+          </linearGradient>
+        </defs>
+        <g stroke="url(#home-circle-colour)" strokeWidth="0.8">
+          <circle cx="260" cy="260" r="218" />
+          {Array.from({ length: 15 }, (_, index) => (
+            <ellipse key={`meridian-${index}`} cx="260" cy="260" rx={14 + index * 14} ry="218" />
+          ))}
+          {Array.from({ length: 13 }, (_, index) => (
+            <ellipse key={`orbit-${index}`} cx="260" cy="260" rx="218" ry={12 + index * 16} transform="rotate(-32 260 260)" />
+          ))}
+        </g>
+      </AmbientCircle>
       <Content>
         <Kicker>Senior Software Engineer · Calgary, Canada</Kicker>
         <Headline>
