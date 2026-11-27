@@ -27,8 +27,8 @@ export const GlobalStyle = createGlobalStyle`
     min-height: 100vh;
   }
 
-  /* Keep the light palette on the homepage, including its shared page chrome. */
-  body:has(main[data-homepage]) {
+  /* Share the light palette across all pages. */
+  body:has(main[data-light-page]) {
     color: #151519;
     background: #ffffff;
     color-scheme: light;
@@ -44,16 +44,16 @@ export const GlobalStyle = createGlobalStyle`
     --home-chat-shadow: rgba(21, 21, 25, 0.15);
   }
 
-  body:has(main[data-homepage]) a:focus-visible {
+  body:has(main[data-light-page]) a:focus-visible {
     outline: 2px solid var(--home-focus);
     outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    body:has(main[data-homepage]) a,
-    body:has(main[data-homepage]) a span,
-    body:has(main[data-homepage]) a strong,
-    body:has(main[data-homepage]) button {
+    body:has(main[data-light-page]) a,
+    body:has(main[data-light-page]) a span,
+    body:has(main[data-light-page]) a strong,
+    body:has(main[data-light-page]) button {
       transition: none;
     }
   }

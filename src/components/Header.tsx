@@ -87,9 +87,9 @@ export const Header: React.FC = () => {
       <Logo to="/">YULIA KRIVOROTKO</Logo>
       <NavLinks>
         <NavLink to="/">Home</NavLink>
-        <NavLink to="/places">Places</NavLink>
-        <NavLink to="/stocks">Stocks</NavLink>
         <NavLink to="/contact">Contact</NavLink>
+        <NavLink to="/stocks">Stocks</NavLink>
+        <NavLink to="/places">Places</NavLink>
         <ExternalNavLink
           href={corporationUrl}
           target="_blank"

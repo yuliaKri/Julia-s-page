@@ -4,6 +4,7 @@ import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { places } from '../data/places';
+import { AmbientSphere } from '../components/AmbientSphere';
 
 // Red pin icon (smaller)
 const redIcon = new L.Icon({
@@ -17,58 +18,70 @@ const redIcon = new L.Icon({
 
 const cartoApiKey = process.env.CARTO_API_KEY || '';
 const cartoTileUrl =
-  `https://{s}.basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png` +
+  `https://{s}.basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png` +
   `?key=${encodeURIComponent(cartoApiKey)}`;
 
 const PageWrapper = styled.main`
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   min-height: calc(100svh - 190px);
   display: flex;
   flex-direction: column;
-  background: #0a0a0a;
+  color: #151519;
+  background: #ffffff;
 `;
 
 const TitleBar = styled.div`
+  position: relative;
+  z-index: 1;
   padding: 94px 32px 18px;
   text-align: center;
 `;
 
 const Title = styled.h1`
-  font-size: 48px;
+  font-size: clamp(32px, 6vw, 48px);
   font-weight: 700;
   letter-spacing: -1px;
-  color: #ffffff;
+  color: #151519;
   margin-bottom: 8px;
 `;
 
 const Subtitle = styled.p`
   font-size: 18px;
   font-weight: 300;
-  color: rgba(255, 255, 255, 0.5);
+  color: #595961;
 `;
 
 const MapWrapper = styled.div`
+  position: relative;
+  z-index: 1;
   height: clamp(320px, 48vh, 460px);
   min-height: 320px;
   margin: 0 32px 32px;
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #dedee3;
+
+  @media (max-width: 640px) {
+    margin: 0 20px 32px;
+  }
 
   .leaflet-container {
     height: 100%;
     min-height: 320px;
-    background: #0a0a0a;
+    background: #f7f7f9;
   }
 
   .leaflet-popup-content-wrapper {
-    background: #1a1a2e;
-    color: #ffffff;
+    background: #ffffff;
+    color: #151519;
     border-radius: 8px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 4px 20px rgba(21, 21, 25, 0.15);
   }
 
   .leaflet-popup-tip {
-    background: #1a1a2e;
+    background: #ffffff;
   }
 
   .leaflet-popup-content {
@@ -81,15 +94,15 @@ const PopupName = styled.h3`
   font-size: 16px;
   font-weight: 600;
   margin: 0 0 6px;
-  color: #ffffff;
+  color: #151519;
 `;
 
 const PopupDescription = styled.p`
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 300;
   line-height: 1.5;
   margin: 0;
-  color: rgba(255, 255, 255, 0.7);
+  color: #595961;
 `;
 
 const PopupImage = styled.img`
@@ -103,7 +116,8 @@ const PopupImage = styled.img`
 
 export const PlacesPage: React.FC = () => {
   return (
-    <PageWrapper>
+    <PageWrapper data-light-page data-placespage>
+      <AmbientSphere />
       <TitleBar>
         <Title>Places I've Visited</Title>
         <Subtitle>Pins on a map — stories behind each one.</Subtitle>
@@ -120,7 +134,7 @@ export const PlacesPage: React.FC = () => {
           worldCopyJump={false}
           style={{ height: '100%', minHeight: '320px' }}
         >
-          {/* CARTO dark basemap authenticated with the deployment API key. */}
+          {/* CARTO light basemap authenticated with the deployment API key. */}
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
             url={cartoTileUrl}

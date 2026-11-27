@@ -1,15 +1,11 @@
 import React from 'react';
-import styled, { keyframes } from 'styled-components';
+import styled from 'styled-components';
+import { AmbientSphere } from '../components/AmbientSphere';
 import aerLogo from '../assets/logos/aer.png';
 import bayerLogo from '../assets/logos/bayer.svg';
 import lodgeLinkLogo from '../assets/logos/lodgelink.svg';
 import verbLogo from '../assets/logos/verb.svg';
 import { socialProfiles } from '../data/socialProfiles';
-
-const circleDrift = keyframes`
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(-12deg); }
-  50% { transform: translate3d(-24px, 18px, 0) rotate(6deg); }
-`;
 
 const PageWrapper = styled.main`
   position: relative;
@@ -25,33 +21,6 @@ const PageWrapper = styled.main`
 
   @media (max-width: 640px) {
     padding: 92px 20px 52px;
-  }
-`;
-
-// Decorative only: outside the document flow and always below interactive content.
-const AmbientCircle = styled.svg`
-  position: absolute;
-  z-index: 0;
-  top: 46px;
-  right: calc(50% - 760px);
-  width: 520px;
-  height: 520px;
-  pointer-events: none;
-  user-select: none;
-  opacity: 0.46;
-  transform: rotate(-12deg);
-  animation: ${circleDrift} 32s ease-in-out infinite;
-
-  @media (max-width: 640px) {
-    top: 78px;
-    right: -100px;
-    width: 260px;
-    height: 260px;
-    opacity: 0.48;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
   }
 `;
 
@@ -284,31 +253,8 @@ const companies = [
 
 export const HomePage: React.FC = () => {
   return (
-    <PageWrapper data-homepage>
-      <AmbientCircle
-        data-home-orb
-        viewBox="0 0 520 520"
-        fill="none"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <defs>
-          <linearGradient id="home-circle-colour" x1="70" y1="60" x2="440" y2="460" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#aa87e7" />
-            <stop offset="0.45" stopColor="#80c9d4" />
-            <stop offset="1" stopColor="#d3a0d6" />
-          </linearGradient>
-        </defs>
-        <g stroke="url(#home-circle-colour)" strokeWidth="0.8">
-          <circle cx="260" cy="260" r="218" />
-          {Array.from({ length: 15 }, (_, index) => (
-            <ellipse key={`meridian-${index}`} cx="260" cy="260" rx={14 + index * 14} ry="218" />
-          ))}
-          {Array.from({ length: 13 }, (_, index) => (
-            <ellipse key={`orbit-${index}`} cx="260" cy="260" rx="218" ry={12 + index * 16} transform="rotate(-32 260 260)" />
-          ))}
-        </g>
-      </AmbientCircle>
+    <PageWrapper data-homepage data-light-page>
+      <AmbientSphere />
       <Content>
         <Kicker>Senior Software Engineer · Calgary, Canada</Kicker>
         <Headline>
