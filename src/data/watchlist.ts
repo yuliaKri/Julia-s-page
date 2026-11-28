@@ -19,4 +19,6 @@ export const watchlist: Stock[] = [
   { symbol: 'NFLX', name: 'Netflix' },
   { symbol: 'LMT', name: 'Lockheed Martin' },
   { symbol: 'AEM', name: 'Agnico Eagle Mines' },
+  { symbol: 'HPE', name: 'Hewlett Packard Enterprise' },
+  { symbol: 'VOO', name: 'Vanguard S&P 500 ETF' },
 ];

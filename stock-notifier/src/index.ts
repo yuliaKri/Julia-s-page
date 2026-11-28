@@ -22,6 +22,8 @@ const WATCHLIST = [
   { symbol: 'LMT', name: 'Lockheed Martin' },
   { symbol: 'AEM', name: 'Agnico Eagle' },
   { symbol: 'CCJ', name: 'Cameco' },
+  { symbol: 'HPE', name: 'Hewlett Packard Enterprise' },
+  { symbol: 'VOO', name: 'Vanguard S&P 500 ETF' },
 ];
 
 // ── Fetch a single stock quote from Finnhub ──
