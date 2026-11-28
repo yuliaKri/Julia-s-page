@@ -5,6 +5,7 @@ import aerLogo from '../assets/logos/aer.png';
 import bayerLogo from '../assets/logos/bayer.svg';
 import lodgeLinkLogo from '../assets/logos/lodgelink.svg';
 import verbLogo from '../assets/logos/verb.svg';
+import knowHistoryLogo from '../assets/logos/know-history.png';
 import { socialProfiles } from '../data/socialProfiles';
 
 const PageWrapper = styled.main`
@@ -130,7 +131,7 @@ const CompaniesHeader = styled.div`
 
 const CompaniesTitle = styled.h2`
   color: #151519;
-  font-size: clamp(24px, 3vw, 38px);
+  font-size: clamp(20px, 2.2vw, 28px);
   font-weight: 600;
   letter-spacing: -0.035em;
 `;
@@ -149,7 +150,7 @@ const CompanyList = styled.div`
   border-top: 1px solid #dedee3;
 `;
 
-const CompanyLink = styled.a<{ $mobileOrder: number }>`
+const CompanyLink = styled.a`
   min-height: 78px;
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) 170px 28px;
@@ -177,7 +178,6 @@ const CompanyLink = styled.a<{ $mobileOrder: number }>`
   }
 
   @media (max-width: 620px) {
-    order: ${(p) => p.$mobileOrder};
     min-height: 82px;
     grid-template-columns: minmax(0, 1fr) 104px;
     gap: 14px;
@@ -214,6 +214,10 @@ const LogoFrame = styled.span`
   border-radius: 8px;
   background: #f5f5f7;
 
+  &.know-history {
+    background: #202024;
+  }
+
   @media (max-width: 620px) {
     width: 112px;
     height: 56px;
@@ -233,6 +237,12 @@ const CompanyLogo = styled.img`
   }
 `;
 
+const CompanyDomain = styled.span`
+  color: #35313e;
+  font-size: 16px;
+  font-weight: 600;
+`;
+
 const CompanyArrow = styled.span`
   justify-self: end;
   color: #62626b;
@@ -245,10 +255,17 @@ const CompanyArrow = styled.span`
 `;
 
 const companies = [
-  { name: 'LodgeLink', url: 'https://www.lodgelink.com/', logo: lodgeLinkLogo, mobileOrder: 2 },
-  { name: 'Alberta Energy Regulator', url: 'https://www.aer.ca/', logo: aerLogo, mobileOrder: 1 },
-  { name: 'VERB Interactive', url: 'https://www.verbinteractive.com/', logo: verbLogo, mobileOrder: 3 },
-  { name: 'Bayer', url: 'https://www.bayer.com/', logo: bayerLogo, className: 'bayer', mobileOrder: 4 },
+  { name: 'Alberta Energy Regulator', url: 'https://www.aer.ca/', logo: aerLogo },
+  { name: 'LodgeLink', url: 'https://www.lodgelink.com/', logo: lodgeLinkLogo },
+  { name: 'VERB Interactive', url: 'https://www.verbinteractive.com/', logo: verbLogo },
+  { name: 'Bayer', url: 'https://www.bayer.com/', logo: bayerLogo, className: 'bayer' },
+  {
+    name: 'Know History',
+    url: 'https://www.knowhistory.ca/',
+    logo: knowHistoryLogo,
+    className: 'know-history',
+  },
+  { name: 'Kompot', url: 'https://kompot.us/', domain: 'kompot.us' },
 ];
 
 export const HomePage: React.FC = () => {
@@ -294,16 +311,19 @@ export const HomePage: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Visit ${company.name} website`}
-              $mobileOrder={company.mobileOrder}
             >
               <CompanyNumber>0{index + 1}</CompanyNumber>
               <CompanyName>{company.name}</CompanyName>
-              <LogoFrame>
-                <CompanyLogo
-                  src={company.logo}
-                  alt={`${company.name} logo`}
-                  className={company.className}
-                />
+              <LogoFrame className={company.className}>
+                {company.logo ? (
+                  <CompanyLogo
+                    src={company.logo}
+                    alt={`${company.name} logo`}
+                    className={company.className}
+                  />
+                ) : (
+                  <CompanyDomain>{company.domain}</CompanyDomain>
+                )}
               </LogoFrame>
               <CompanyArrow aria-hidden="true">↗</CompanyArrow>
             </CompanyLink>

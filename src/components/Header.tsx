@@ -90,7 +90,7 @@ const corporationUrl = 'https://corporation.juliya-krivorotko.workers.dev/';
 export const Header: React.FC = () => {
   return (
     <Nav>
-      <Logo to="/">YULIA KRIVOROTKO</Logo>
+      <Logo to="/">YULIA Inc.</Logo>
       <NavLinks>
         <NavLink to="/">Home</NavLink>
         <NavLink to="/contact">Contact</NavLink>

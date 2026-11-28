@@ -63,6 +63,7 @@ export const ContactPage: React.FC = () => {
       <AmbientSphere />
       <Container>
         <Title>Contact</Title>
+        <Text>Yulia Krivorotko</Text>
         <Text>
           Have a project in mind? I'd love to hear about it. Reach out and let's talk about how I
           can help your business grow.
