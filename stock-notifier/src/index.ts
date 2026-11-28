@@ -24,6 +24,10 @@ const WATCHLIST = [
   { symbol: 'CCJ', name: 'Cameco' },
   { symbol: 'HPE', name: 'Hewlett Packard Enterprise' },
   { symbol: 'VOO', name: 'Vanguard S&P 500 ETF' },
+  { symbol: 'STX', name: 'Seagate Technology' },
+  { symbol: 'ANT', name: 'Anthropic' },
+  { symbol: 'SPCX', name: 'SpaceX' },
+  { symbol: 'LITE', name: 'Lumentum' },
 ];
 
 // ── Fetch a single stock quote from Finnhub ──

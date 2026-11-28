@@ -21,4 +21,8 @@ export const watchlist: Stock[] = [
   { symbol: 'AEM', name: 'Agnico Eagle Mines' },
   { symbol: 'HPE', name: 'Hewlett Packard Enterprise' },
   { symbol: 'VOO', name: 'Vanguard S&P 500 ETF' },
+  { symbol: 'STX', name: 'Seagate Technology' },
+  { symbol: 'ANT', name: 'Anthropic' },
+  { symbol: 'SPCX', name: 'SpaceX' },
+  { symbol: 'LITE', name: 'Lumentum' },
 ];
