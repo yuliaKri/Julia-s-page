@@ -7,3 +7,8 @@ declare module '*.svg' {
   const source: string;
   export default source;
 }
+
+declare module '*.pdf' {
+  const source: string;
+  export default source;
+}

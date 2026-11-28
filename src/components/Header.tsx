@@ -1,6 +1,7 @@
 import React from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { Link } from 'react-router-dom';
+import resumeUrl from '../data/Senior-Software-Engineer.pdf';
 
 const Nav = styled.header`
   position: fixed;
@@ -17,7 +18,8 @@ const Nav = styled.header`
   border-bottom: 1px solid var(--home-rule, rgba(255, 255, 255, 0.07));
   backdrop-filter: blur(12px);
 
-  @media (max-width: 560px) {
+  @media (max-width: 760px) {
+    flex-wrap: wrap;
     gap: 12px;
     padding: 17px 16px;
   }
@@ -34,7 +36,7 @@ const Logo = styled(Link)`
     opacity: 0.85;
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 760px) {
     font-size: 16px;
   }
 `;
@@ -44,12 +46,14 @@ const NavLinks = styled.nav`
   align-items: center;
   gap: clamp(14px, 2.5vw, 32px);
 
-  @media (max-width: 560px) {
+  @media (max-width: 760px) {
+    width: 100%;
+    justify-content: space-between;
     gap: 10px;
   }
 `;
 
-const NavLink = styled(Link)`
+const navLinkStyles = css`
   color: var(--home-muted, rgba(255, 255, 255, 0.7));
   font-size: 15px;
   font-weight: 400;
@@ -59,22 +63,24 @@ const NavLink = styled(Link)`
     color: var(--home-accent, #ffffff);
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 760px) {
     font-size: 11px;
   }
 `;
 
+const NavLink = styled(Link)`
+  ${navLinkStyles}
+`;
+
+const DownloadNavLink = styled.a`
+  ${navLinkStyles}
+  white-space: nowrap;
+`;
+
 const ExternalNavLink = styled.a`
-  color: var(--home-muted, rgba(255, 255, 255, 0.7));
-  font-size: 15px;
-  font-weight: 400;
-  transition: color 0.2s ease;
+  ${navLinkStyles}
 
-  &:hover {
-    color: var(--home-accent, #ffffff);
-  }
-
-  @media (max-width: 900px) {
+  @media (max-width: 1024px) {
     display: none;
   }
 `;
@@ -90,6 +96,9 @@ export const Header: React.FC = () => {
         <NavLink to="/contact">Contact</NavLink>
         <NavLink to="/stocks">Stocks</NavLink>
         <NavLink to="/places">Places</NavLink>
+        <DownloadNavLink href={resumeUrl} download="Senior-Software-Engineer.pdf">
+          Download Resume
+        </DownloadNavLink>
         <ExternalNavLink
           href={corporationUrl}
           target="_blank"
